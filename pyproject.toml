@@ -53,6 +53,9 @@ select = [
     "RUF",    # Ruff-specific, incl. RUF100 unused-noqa
 ]
 
+# Core's ignore list minus E402: this repo suppresses E402 with documented per-line
+# `# noqa: E402` in tests-AB (the ComfyUI bootstrap must run before any comfy import),
+# and a global ignore would turn those into RUF100 unused-noqa findings.
 ignore = [
     "E501",   # line-too-long
     "E722",   # bare-except
@@ -60,6 +63,10 @@ ignore = [
     "E712",   # true-false-comparison
     "E741",   # ambiguous-variable-name -- `l`/`L` are tensor-axis idioms here
 ]
+
+[tool.ruff.lint.per-file-ignores]
+# The verification harness is a console tool; printing is its interface.
+"tests-AB/*" = ["T201"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
